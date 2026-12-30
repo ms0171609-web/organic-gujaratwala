@@ -1,1 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organic Gujaratwala | Pure Organic, Ayurvedic &amp; Natural Products</title>
+  <meta name="description" content="Organic Gujaratwala offers premium natural and traditional products including Organic Bilona Ghee, Pure Almond Oil, Pancham Haldi, Triphala and Herbal Wellness Products." />
+  <meta name="keywords" content="Organic Gujaratwala, Organic Products Online, Buy Organic Products Online, Organic Bilona Ghee, Pure Desi Cow Ghee, A2 Bilona Ghee, Pure Almond Oil, Cold Pressed Almond Oil, Pancham Haldi, Organic Turmeric Powder, Triphala Churna, Sugar Support, Shakti Advance, Harbo Shakti, Natural Products, Ayurvedic Products, Herbal Wellness Products" />
+  <style>
+    :root {
+      --forest: #163828;
+      --sage: #5c7a67;
+      --cream: #f7f4ec;
+      --card: #ffffff;
+      --ink: #1b221e;
+      --muted: #5b665f;
+      --accent: #b88a3b;
+      --border: #e3dfd4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(22, 56, 40, 0.96);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.4px; font-size: 1.1rem; }
+    .brand span { color: #e6c67a; }
+    .cart-btn {
+      background: var(--accent); color: #111; border: none;
+      padding: 9px 14px; border-radius: 999px; font-weight: 700; cursor: pointer;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--forest), var(--sage));
+      color: #fff; padding: 48px 20px; text-align: center;
+    }
+    .hero h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); margin-bottom: 10px; }
+    .hero p { max-width: 680px; margin: 0 auto 20px; color: #eef5f0; }
+    .hero a {
+      display: inline-block; background: #fff; color: var(--forest);
+      text-decoration: none; padding: 11px 22px; border-radius: 8px; font-weight: 700;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 18px 60px; }
+    .section-title { font-size: 1.35rem; margin-bottom: 14px; color: var(--forest); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .tag {
+      font-size: 0.75rem; font-weight: 700; color: var(--forest);
+      background: #e9f0ec; padding: 3px 9px; border-radius: 999px; align-self: flex-start;
+    }
+    .card h3 { font-size: 1.05rem; }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+    select {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: #fff; font-size: 0.9rem;
+    }
+    .row { display: flex; align-items: center; justify-content: space-between; margin-top: auto; gap: 8px; }
+    .price { font-weight: 800; font-size: 1.05rem; color: var(--forest); }
+    .add-btn {
+      background: var(--forest); color: #fff; border: none;
+      padding: 9px 13px; border-radius: 8px; font-weight: 600; cursor: pointer;
+    }
+    .drawer {
+      position: fixed; right: 16px; bottom: 16px; width: min(360px, calc(100vw - 32px));
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.18); padding: 16px; display: none; z-index: 40;
+    }
+    .drawer.open { display: block; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .cart-item { display: flex; justify-content: space-between; font-size: 0.88rem; padding: 6px 0; border-bottom: 1px dashed var(--border); }
+    .wa-btn {
+      width: 100%; margin-top: 12px; background: #1f8a4c; color: #fff;
+      border: none; padding: 11px; border-radius: 10px; font-weight: 700; cursor: pointer;
+    }
+    .policies {
+      margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+    }
+    .policy-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 0.86rem; color: var(--muted); }
+    .policy-box strong { color: var(--forest); display: block; margin-bottom: 4px; }
+    footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Organic <span>Gujaratwala</span></div>
+    <button class="cart-btn" onclick="toggleCart()">Cart (<span id="cart-count">0</span>)</button>
+  </header>
 
+  <section class="hero">
+    <h1>Pure Organic, Ayurvedic &amp; Natural Essentials</h1>
+    <p>Bilona Ghee, Cold Pressed Almond Oil, Pancham Haldi, Triphala, and Herbal Wellness crafted for everyday Indian homes.</p>
+    <a href="#products">Shop Products</a>
+  </section>
+
+  <main class="wrap" id="products">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="grid" id="product-grid"></div>
+
+    <section class="policies">
+      <div class="policy-box"><strong>Shipping Info</strong>Pan-India dispatch within 24-48 business hours with protective packaging.</div>
+      <div class="policy-box"><strong>Returns &amp; Support</strong>Report transit damage or wrong items within 48 hours of delivery with unboxing video.</div>
+      <div class="policy-box"><strong>Quality Note</strong>Ingredient and wellness details follow product labels and applicable regulations.</div>
+    </section>
+  </main>
+
+  <aside class="drawer" id="cart-drawer">
+    <div class="drawer-head">
+      <strong>Your Order Bag</strong>
+      <button onclick="toggleCart()" style="background:none;border:none;font-size:1.1rem;cursor:pointer;">✕</button>
+    </div>
+    <div id="cart-items"></div>
+    <div style="display:flex;justify-content:space-between;font-weight:800;margin-top:10px;">
+      <span>Total</span>
+      <span>₹<span id="cart-total">0</span></span>
+    </div>
+    <button class="wa-btn" onclick="checkoutWhatsApp()">Order on WhatsApp</button>
+  </aside>
+
+  <footer>© 2026 Organic Gujaratwala. All rights reserved.</footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "919999999999"; // Replace with your 91 + WhatsApp number
+
+    const products = [
+      { id: "ghee", tag: "Bilona Ghee", name: "Organic Bilona Ghee", desc: "Traditional A2 desi cow ghee slow-churned in small batches.", variants: [{ label: "500 ml", price: 1150 }, { label: "1 L", price: 2200 }] },
+      { id: "almond", tag: "Cold Pressed", name: "Pure Almond Oil (Badam Oil)", desc: "Cold pressed oil for nourishment, skin, and daily care.", variants: [{ label: "100 ml", price: 399 }, { label: "250 ml", price: 899 }] },
+      { id: "haldi", tag: "Spices", name: "Pancham Haldi Powder", desc: "Aromatic, high-curcumin turmeric ground for rich color and flavor.", variants: [{ label: "200 g", price: 140 }, { label: "500 g", price: 320 }] },
+      { id: "triphala", tag: "Ayurveda", name: "Triphala Churna", desc: "Classic herbal blend supporting digestion and daily balance.", variants: [{ label: "200 g", price: 190 }, { label: "500 g", price: 430 }] },
+      { id: "sugar", tag: "Wellness", name: "Sugar Support", desc: "Herbal daily wellness formulation. Consult a physician if on medication.", variants: [{ label: "60 Caps", price: 549 }, { label: "120 Caps", price: 999 }] },
+      { id: "shakti", tag: "Vitality", name: "Shakti Advance", desc: "Herbal stamina and recovery support crafted for busy routines.", variants: [{ label: "60 Caps", price: 599 }, { label: "120 Caps", price: 1099 }] },
+      { id: "harbo", tag: "Herbal", name: "Harbo Shakti", desc: "Traditional herbal wellness blend for everyday strength.", variants: [{ label: "200 g", price: 499 }, { label: "400 g", price: 920 }] }
+    ];
+
+    const cart = [];
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      grid.innerHTML = products.map((p, idx) => `
+        <article class="card">
+          <span class="tag">${p.tag}</span>
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <select id="var-${idx}" onchange="updatePrice(${idx})">
+            ${p.variants.map((v, vIdx) => `<option value="${vIdx}">${v.label} — ₹${v.price}</option>`).join("")}
+          </select>
+          <div class="row">
+            <span class="price" id="price-${idx}">₹${p.variants[0].price}</span>
+            <button class="add-btn" onclick="addToCart(${idx})">Add to Cart</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function updatePrice(idx) {
+      const vIdx = Number(document.getElementById(`var-${idx}`).value);
+      document.getElementById(`price-${idx}`).textContent = `₹${products[idx].variants[vIdx].price}`;
+    }
+
+    function addToCart(idx) {
+      const vIdx = Number(document.getElementById(`var-${idx}`).value);
+      const p = products[idx];
+      const v = p.variants[vIdx];
+      cart.push({ name: p.name, pack: v.label, price: v.price });
+      renderCart();
+      document.getElementById("cart-drawer").classList.add("open");
+    }
+
+    function renderCart() {
+      document.getElementById("cart-count").textContent = cart.length;
+      const box = document.getElementById("cart-items");
+      if (!cart.length) {
+        box.innerHTML = `<p style="font-size:0.88rem;color:#5b665f;">Cart is empty.</p>`;
+        document.getElementById("cart-total").textContent = "0";
+        return;
+      }
+      box.innerHTML = cart.map((item, i) => `
+        <div class="cart-item">
+          <span>${i + 1}. ${item.name} (${item.pack})</span>
+          <strong>₹${item.price}</strong>
+        </div>
+      `).join("");
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById("cart-total").textContent = total;
+    }
+
+    function toggleCart() {
+      document.getElementById("cart-drawer").classList.toggle("open");
+    }
+
+    function checkoutWhatsApp() {
+      if (!cart.length) return alert("Pehle cart me product add karo.");
+      const lines = cart.map((item, i) => `${i + 1}. ${item.name} (${item.pack}) - ₹${item.price}`);
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      const msg = `Namaste Organic Gujaratwala, mujhe yeh order karna hai:\n${lines.join("\n")}\nTotal: ₹${total}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
